@@ -1,0 +1,2547 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Feliz cumpleaños</title>
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --pink: #ff4fb3;
+      --soft: #ffd6ef;
+      --violet: #8b5cf6;
+      --dark: #050014;
+      --glass: rgba(255,255,255,.09);
+    }
+
+    body {
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      color: white;
+      background:
+        radial-gradient(circle at 20% 15%, rgba(255,79,179,.34), transparent 26%),
+        radial-gradient(circle at 85% 20%, rgba(139,92,246,.38), transparent 28%),
+        radial-gradient(circle at 50% 90%, rgba(14,165,233,.18), transparent 30%),
+        #03000d;
+    }
+
+    .stars, .aurora, .loader, .cinema-flash {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .stars {
+      background-image:
+        radial-gradient(#fff 1px, transparent 1px),
+        radial-gradient(rgba(255,182,231,.9) 1px, transparent 1px),
+        radial-gradient(rgba(196,181,253,.8) 1px, transparent 1px);
+      background-size: 52px 52px, 98px 98px, 160px 160px;
+      animation: starMove 32s linear infinite;
+      opacity: .72;
+      z-index: 0;
+    }
+
+    .aurora {
+      inset: -25%;
+      background:
+        radial-gradient(circle at 30% 35%, rgba(255,79,179,.28), transparent 30%),
+        radial-gradient(circle at 70% 30%, rgba(139,92,246,.26), transparent 32%),
+        radial-gradient(circle at 55% 80%, rgba(14,165,233,.16), transparent 28%);
+      filter: blur(32px);
+      animation: aurora 9s ease-in-out infinite alternate;
+      z-index: 0;
+    }
+
+    @keyframes starMove { to { transform: translateY(420px); } }
+    @keyframes aurora { to { transform: scale(1.08) rotate(3deg); } }
+
+    .loader {
+      z-index: 100;
+      pointer-events: auto;
+      display: grid;
+      place-items: center;
+      background: #03000d;
+      transition: opacity .9s ease, visibility .9s ease;
+      cursor: pointer;
+    }
+
+    .loader.hide {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .loader-box {
+      text-align: center;
+      padding: 30px;
+    }
+
+    .loader-heart {
+      font-size: 70px;
+      color: var(--pink);
+      text-shadow: 0 0 35px var(--pink), 0 0 90px var(--violet);
+      animation: heartbeat 1.2s ease-in-out infinite;
+    }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.18); }
+    }
+
+    .loader h2 {
+      margin-top: 18px;
+      font-size: clamp(24px, 4vw, 46px);
+      text-shadow: 0 0 25px rgba(255,79,179,.8);
+    }
+
+    .loader p { margin-top: 10px; color: #fff0fa; }
+
+
+
+
+    /* =========================================================
+       INTRO CINEMATOGRÁFICA 2.0 · GALAXIA, CORAZÓN Y RECUERDOS
+       Inspirada en una órbita de recuerdos, reconstruida con
+       profundidad, partículas, cámara y transición de película.
+       ========================================================= */
+    .loader {
+      z-index: 100;
+      pointer-events: auto;
+      overflow: hidden;
+      isolation: isolate;
+      display: grid;
+      place-items: center;
+      background: #010006;
+      cursor: default;
+      transition: opacity 1.35s cubic-bezier(.22,.61,.36,1), visibility 1.35s ease;
+    }
+
+    .loader.hide,
+    .loader.ending {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    #universeCanvas {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      transform: scale(1.02);
+      transition: transform 1.7s cubic-bezier(.12,.74,.19,1), filter 1.4s ease;
+    }
+
+    .loader::before {
+      content: '';
+      position: absolute;
+      inset: -15%;
+      z-index: 1;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 50% 52%, transparent 0 18%, rgba(1,0,7,.08) 42%, rgba(1,0,7,.9) 91%),
+        linear-gradient(to bottom, rgba(0,0,0,.42), transparent 19%, transparent 78%, rgba(0,0,0,.55));
+      animation: cinematicVignette 5.2s ease-in-out infinite alternate;
+    }
+
+    .loader::after {
+      content: '';
+      position: absolute;
+      inset: -40%;
+      z-index: 12;
+      pointer-events: none;
+      opacity: .11;
+      mix-blend-mode: screen;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.88' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.52'/%3E%3C/svg%3E");
+      animation: filmGrain .2s steps(2) infinite;
+    }
+
+    @keyframes cinematicVignette {
+      to { transform: scale(1.035); opacity: .92; }
+    }
+
+    @keyframes filmGrain {
+      0% { transform: translate3d(-2%, 1%, 0); }
+      25% { transform: translate3d(1%, -2%, 0); }
+      50% { transform: translate3d(2%, 2%, 0); }
+      75% { transform: translate3d(-1%, -1%, 0); }
+      100% { transform: translate3d(1%, 1%, 0); }
+    }
+
+    .cosmic-nebula {
+      position: absolute;
+      inset: -28%;
+      z-index: 0;
+      pointer-events: none;
+      opacity: .72;
+      filter: blur(48px) saturate(1.45);
+      mix-blend-mode: screen;
+      background:
+        radial-gradient(ellipse at 31% 40%, rgba(255,32,177,.24), transparent 25%),
+        radial-gradient(ellipse at 68% 42%, rgba(75,87,255,.27), transparent 27%),
+        radial-gradient(ellipse at 51% 70%, rgba(0,207,255,.14), transparent 25%),
+        radial-gradient(ellipse at 53% 44%, rgba(255,193,73,.08), transparent 16%);
+      animation: nebulaCinema 11s ease-in-out infinite alternate;
+    }
+
+    @keyframes nebulaCinema {
+      from { transform: rotate(-6deg) scale(.94) translate3d(-2%, 1%, 0); }
+      to { transform: rotate(7deg) scale(1.08) translate3d(2%, -2%, 0); }
+    }
+
+    .cosmic-stage {
+      position: absolute;
+      left: 50%;
+      top: 56%;
+      z-index: 3;
+      width: min(1080px, 96vw);
+      height: min(720px, 78vh);
+      transform: translate(-50%, -50%) scale(.42);
+      transform-origin: 50% 58%;
+      opacity: 0;
+      perspective: 1300px;
+      pointer-events: none;
+      transition:
+        transform 2.4s cubic-bezier(.12,.75,.18,1),
+        opacity 1.2s ease,
+        filter 1.3s ease;
+    }
+
+    .loader.playing .cosmic-stage {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    .loader.orbit-reveal .cosmic-stage {
+      transform: translate(-50%, -51%) scale(1.06);
+    }
+
+    .loader.camera-push .cosmic-stage {
+      transform: translate(-50%, -57%) scale(1.33);
+      filter: brightness(1.12);
+    }
+
+    .loader.ending .cosmic-stage {
+      transform: translate(-50%, -64%) scale(4.8);
+      filter: blur(6px) brightness(2.25);
+      opacity: 0;
+      transition-duration: 1.55s;
+    }
+
+    .orbit-plane {
+      position: absolute;
+      left: 50%;
+      top: 59%;
+      width: 92%;
+      height: 62%;
+      transform: translate(-50%, -50%) rotateX(62deg) rotateZ(-8deg);
+      transform-style: preserve-3d;
+      animation: orbitPlaneDrift 10s ease-in-out infinite alternate;
+    }
+
+    @keyframes orbitPlaneDrift {
+      to { transform: translate(-50%, -51.5%) rotateX(64deg) rotateZ(3deg); }
+    }
+
+    .orbit-guide {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      border: 1px solid rgba(255,255,255,.13);
+      box-shadow: 0 0 36px rgba(255,55,180,.16), inset 0 0 42px rgba(110,81,255,.09);
+      opacity: 0;
+      transition: opacity 1.2s ease;
+    }
+
+    .orbit-guide.g1 { width: 48%; height: 38%; }
+    .orbit-guide.g2 { width: 72%; height: 57%; border-style: dashed; }
+    .orbit-guide.g3 { width: 96%; height: 76%; }
+
+    .loader.orbit-reveal .orbit-guide { opacity: .92; }
+
+    .portal-shell {
+      position: absolute;
+      left: 50%;
+      top: 59%;
+      width: min(36vw, 390px);
+      aspect-ratio: 1;
+      transform: translate(-50%, -50%) rotateX(67deg);
+      transform-style: preserve-3d;
+      opacity: .25;
+      transition: opacity 1.4s ease, transform 2s cubic-bezier(.2,.75,.2,1);
+      filter: drop-shadow(0 0 30px rgba(255,68,187,.44));
+    }
+
+    .loader.playing .portal-shell {
+      opacity: 1;
+      transform: translate(-50%, -50%) rotateX(67deg) rotateZ(72deg) scale(1.1);
+    }
+
+    .portal-ring {
+      position: absolute;
+      inset: 4%;
+      border-radius: 50%;
+      border: 2px solid rgba(255,255,255,.31);
+      box-shadow:
+        0 0 16px rgba(255,255,255,.42),
+        0 0 52px rgba(255,51,182,.46),
+        inset 0 0 42px rgba(115,80,255,.26);
+      animation: portalSpin 5.2s linear infinite;
+    }
+
+    .portal-ring.r2 {
+      inset: 16%;
+      border-width: 3px;
+      border-color: rgba(255,131,212,.68);
+      animation-duration: 3.7s;
+      animation-direction: reverse;
+    }
+
+    .portal-ring.r3 {
+      inset: 29%;
+      border-color: rgba(166,215,255,.8);
+      animation-duration: 2.8s;
+    }
+
+    .portal-core {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 20%;
+      aspect-ratio: 1;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: radial-gradient(circle, #000 0 31%, #fff 35% 42%, #ff58bf 48%, rgba(103,69,255,.5) 61%, transparent 73%);
+      box-shadow:
+        0 0 22px 7px white,
+        0 0 64px 20px rgba(255,69,184,.72),
+        0 0 135px 48px rgba(110,72,255,.45);
+      animation: portalPulse 1.8s ease-in-out infinite alternate;
+    }
+
+    @keyframes portalSpin { to { transform: rotate(360deg); } }
+    @keyframes portalPulse { to { transform: translate(-50%, -50%) scale(1.18); filter: brightness(1.22); } }
+
+    .heart-emblem {
+      position: absolute;
+      left: 50%;
+      top: 4%;
+      width: min(30vw, 300px);
+      aspect-ratio: 1;
+      transform: translate(-50%, 60px) scale(.35);
+      opacity: 0;
+      filter: drop-shadow(0 0 18px #ff47bd) drop-shadow(0 0 55px rgba(141,73,255,.75));
+      transition:
+        opacity 1.2s ease,
+        transform 2.2s cubic-bezier(.12,.8,.17,1),
+        filter 1.2s ease;
+    }
+
+    .loader.heart-reveal .heart-emblem {
+      opacity: 1;
+      transform: translate(-50%, 0) scale(1);
+    }
+
+    .heart-emblem svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .heart-emblem path {
+      fill: rgba(255,52,177,.07);
+      stroke: url(#heartGradient);
+      stroke-width: 6;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 950;
+      stroke-dashoffset: 950;
+    }
+
+    .loader.heart-reveal .heart-emblem path {
+      animation:
+        drawHeart 2.15s cubic-bezier(.4,0,.2,1) forwards,
+        heartElectric 2.4s ease-in-out 2.15s infinite alternate;
+    }
+
+    @keyframes drawHeart { to { stroke-dashoffset: 0; } }
+    @keyframes heartElectric {
+      to { stroke-width: 8; filter: brightness(1.35); }
+    }
+
+    .heart-spark {
+      position: absolute;
+      left: 50%;
+      top: 53%;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 0 22px #fff, 0 0 55px #ff43bb, 0 0 90px #7c58ff;
+      transform: translate(-50%, -50%);
+      animation: heartSpark 1.3s ease-in-out infinite alternate;
+    }
+
+    @keyframes heartSpark { to { transform: translate(-50%, -50%) scale(1.8); opacity: .65; } }
+
+    .memory-orbit {
+      position: absolute;
+      inset: 0;
+      transform-style: preserve-3d;
+    }
+
+    .memory-node {
+      --node-delay: 0s;
+      position: absolute;
+      left: var(--x);
+      top: var(--y);
+      width: clamp(58px, 6.3vw, 88px);
+      aspect-ratio: 1;
+      transform: translate(-50%, -50%) rotateX(-62deg) scale(.15);
+      opacity: 0;
+      transition:
+        opacity .8s ease var(--node-delay),
+        transform 1.1s cubic-bezier(.17,.84,.22,1.2) var(--node-delay);
+    }
+
+    .loader.orbit-reveal .memory-node {
+      opacity: 1;
+      transform: translate(-50%, -50%) rotateX(-62deg) scale(1);
+    }
+
+    .memory-node::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 175%;
+      height: 1px;
+      transform: translate(-50%, -50%);
+      background: linear-gradient(90deg, transparent, rgba(255,132,217,.55), transparent);
+      filter: drop-shadow(0 0 8px rgba(255,73,187,.65));
+      z-index: -1;
+    }
+
+    .memory-node .bubble {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      border-radius: 50%;
+      padding: 4px;
+      background: linear-gradient(145deg, rgba(255,255,255,.96), rgba(255,68,184,.72), rgba(100,72,255,.82));
+      box-shadow:
+        0 0 0 2px rgba(255,255,255,.24),
+        0 0 24px rgba(255,75,190,.65),
+        0 0 55px rgba(105,77,255,.28);
+      animation: nodeFloat 3.4s ease-in-out infinite alternate;
+    }
+
+    .memory-node:nth-child(even) .bubble { animation-delay: -1.4s; }
+
+    @keyframes nodeFloat {
+      to { transform: translateY(-8px) scale(1.055); filter: brightness(1.14); }
+    }
+
+    .memory-node img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #16051d;
+    }
+
+    .memory-node .node-label {
+      position: absolute;
+      left: 50%;
+      top: calc(100% + 9px);
+      transform: translateX(-50%);
+      width: max-content;
+      max-width: 140px;
+      padding: 5px 9px;
+      border-radius: 999px;
+      color: #ffeafa;
+      background: rgba(13,3,29,.68);
+      border: 1px solid rgba(255,255,255,.16);
+      backdrop-filter: blur(10px);
+      font-size: clamp(8px, .82vw, 11px);
+      font-weight: 800;
+      letter-spacing: .04em;
+      text-align: center;
+      text-transform: uppercase;
+      box-shadow: 0 0 18px rgba(255,62,180,.22);
+      white-space: nowrap;
+    }
+
+    .universe-title {
+      position: absolute;
+      left: 50%;
+      top: 56%;
+      z-index: 6;
+      width: max-content;
+      max-width: 88vw;
+      transform: translate(-50%, -50%) scale(.65);
+      text-align: center;
+      opacity: 0;
+      filter: blur(9px);
+      transition: opacity 1.1s ease, transform 1.5s cubic-bezier(.16,.8,.18,1), filter 1.2s ease;
+      pointer-events: none;
+    }
+
+    .loader.title-reveal .universe-title {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+      filter: blur(0);
+    }
+
+    .universe-title small {
+      display: block;
+      margin-bottom: 9px;
+      color: rgba(255,234,248,.78);
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: .36em;
+      text-transform: uppercase;
+    }
+
+    .universe-title strong {
+      display: block;
+      font-family: 'Segoe Script', 'Brush Script MT', cursive;
+      font-size: clamp(35px, 6vw, 76px);
+      font-weight: 600;
+      color: #fff;
+      text-shadow: 0 0 25px #ff55c0, 0 0 65px rgba(115,77,255,.65);
+    }
+
+    .cinematic-copy {
+      position: relative;
+      z-index: 9;
+      width: min(1050px, 92vw);
+      min-height: 410px;
+      display: grid;
+      place-items: center;
+      padding: 28px;
+      text-align: center;
+      pointer-events: none;
+    }
+
+    .cinematic-start,
+    .cinematic-scene {
+      grid-area: 1 / 1;
+      width: 100%;
+      transition:
+        opacity .8s ease,
+        transform 1s cubic-bezier(.22,.61,.36,1),
+        filter .9s ease;
+    }
+
+    .cinematic-start {
+      pointer-events: auto;
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .loader.playing .cinematic-start {
+      opacity: 0;
+      transform: translateY(-25px) scale(.94);
+      filter: blur(10px);
+      pointer-events: none;
+    }
+
+    .cinematic-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      padding: 9px 17px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.23);
+      background: rgba(255,255,255,.07);
+      backdrop-filter: blur(15px);
+      color: #ffe7f7;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: .23em;
+      text-transform: uppercase;
+      box-shadow: 0 0 35px rgba(255,79,179,.16);
+    }
+
+    .cinematic-kicker::before {
+      content: '';
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 0 13px white, 0 0 29px #ff4fb3;
+      animation: signalPulse 1.25s ease-in-out infinite;
+    }
+
+    @keyframes signalPulse { 50% { opacity: .35; transform: scale(.65); } }
+
+    .cinematic-start h2 {
+      margin-top: 22px;
+      font-size: clamp(41px, 7.4vw, 100px);
+      line-height: .94;
+      letter-spacing: -.055em;
+      text-wrap: balance;
+      text-shadow: 0 0 36px rgba(255,255,255,.23), 0 0 85px rgba(255,75,187,.58);
+    }
+
+    .cinematic-start h2 em {
+      display: block;
+      margin-top: 10px;
+      font-family: 'Segoe Script', 'Brush Script MT', cursive;
+      font-size: .59em;
+      font-weight: 500;
+      letter-spacing: -.02em;
+      color: #ffd9f1;
+    }
+
+    .cinematic-start p {
+      max-width: 700px;
+      margin: 21px auto 0;
+      color: rgba(255,240,250,.88);
+      font-size: clamp(16px, 2vw, 21px);
+      line-height: 1.65;
+    }
+
+    .cinematic-start button {
+      position: relative;
+      overflow: hidden;
+      min-width: 245px;
+      padding: 16px 29px;
+      border: 1px solid rgba(255,255,255,.3);
+      background: linear-gradient(135deg, rgba(255,61,178,.97), rgba(96,73,238,.97));
+      box-shadow: 0 18px 72px rgba(255,68,183,.38), inset 0 1px rgba(255,255,255,.35);
+    }
+
+    .cinematic-start button::after {
+      content: '';
+      position: absolute;
+      top: -30%;
+      left: -45%;
+      width: 32%;
+      height: 160%;
+      transform: rotate(18deg);
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,.78), transparent);
+      animation: buttonShine 3.1s ease-in-out infinite;
+    }
+
+    @keyframes buttonShine { 55%, 100% { left: 125%; } }
+
+    .cinematic-scene {
+      opacity: 0;
+      transform: translateY(25px) scale(.92);
+      filter: blur(12px);
+      pointer-events: none;
+    }
+
+    .cinematic-scene.active {
+      opacity: 1;
+      transform: translateY(-20vh) scale(1);
+      filter: blur(0);
+    }
+
+    .cinematic-scene.exit {
+      opacity: 0;
+      transform: translateY(-26vh) scale(1.08);
+      filter: blur(9px);
+    }
+
+    .cinematic-scene .scene-number {
+      display: block;
+      margin-bottom: 11px;
+      color: rgba(255,226,245,.7);
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: .34em;
+      text-transform: uppercase;
+    }
+
+    .cinematic-scene h3 {
+      max-width: 980px;
+      margin-inline: auto;
+      font-size: clamp(32px, 5vw, 66px);
+      line-height: 1.04;
+      letter-spacing: -.04em;
+      text-wrap: balance;
+      text-shadow: 0 0 32px rgba(255,66,182,.63), 0 0 75px rgba(112,79,255,.32);
+    }
+
+    .cinematic-scene h3 strong {
+      color: #ffd8f0;
+      font-family: 'Segoe Script', 'Brush Script MT', cursive;
+      font-weight: 500;
+    }
+
+    .cinematic-scene p {
+      max-width: 680px;
+      margin: 13px auto 0;
+      color: rgba(255,242,251,.84);
+      font-size: clamp(14px, 1.7vw, 20px);
+      line-height: 1.55;
+    }
+
+    .cinema-skip {
+      position: absolute;
+      right: 22px;
+      bottom: 19px;
+      z-index: 14;
+      margin: 0;
+      padding: 10px 16px;
+      border: 1px solid rgba(255,255,255,.17);
+      background: rgba(8,3,24,.42);
+      backdrop-filter: blur(12px);
+      box-shadow: none;
+      opacity: 0;
+      visibility: hidden;
+      font-size: 12px;
+      transition: opacity .35s ease, visibility .35s ease, background .25s ease;
+    }
+
+    .loader.playing .cinema-skip { opacity: .62; visibility: visible; }
+    .cinema-skip:hover { opacity: 1 !important; background: rgba(255,255,255,.12); }
+
+    .cinematic-bars::before,
+    .cinematic-bars::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: clamp(22px, 5.8vh, 64px);
+      z-index: 13;
+      pointer-events: none;
+      background: #000;
+    }
+
+    .cinematic-bars::before { top: 0; }
+    .cinematic-bars::after { bottom: 0; }
+
+    .loader.camera-push #universeCanvas {
+      transform: scale(1.18);
+      filter: brightness(1.14);
+    }
+
+    .loader.ending #universeCanvas {
+      transform: scale(1.55);
+      filter: blur(4px) brightness(1.9);
+    }
+
+    @media (max-width: 760px) {
+      .cosmic-stage {
+        top: 58%;
+        width: 128vw;
+        height: 70vh;
+      }
+
+      .portal-shell {
+        width: min(64vw, 300px);
+        top: 62%;
+      }
+
+      .heart-emblem {
+        width: min(52vw, 240px);
+        top: 8%;
+      }
+
+      .orbit-plane {
+        top: 62%;
+        width: 86%;
+        height: 58%;
+      }
+
+      .memory-node {
+        width: clamp(50px, 14vw, 70px);
+      }
+
+      .memory-node .node-label { display: none; }
+
+      .cinematic-copy {
+        min-height: 480px;
+        padding: 18px 10px;
+      }
+
+      .cinematic-start h2 { font-size: clamp(42px, 13vw, 72px); }
+
+      .cinematic-scene.active {
+        transform: translateY(-26vh) scale(1);
+      }
+
+      .cinematic-scene h3 { font-size: clamp(28px, 8vw, 48px); }
+
+      .universe-title {
+        top: 62%;
+      }
+
+      .cinema-skip { right: 12px; bottom: 12px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .loader::after,
+      .cosmic-nebula,
+      .orbit-plane,
+      .portal-ring,
+      .portal-core,
+      .heart-spark,
+      .memory-node .bubble,
+      .cinematic-kicker::before,
+      .cinematic-start button::after {
+        animation: none !important;
+      }
+    }
+
+
+    .cinema-flash {
+      background: radial-gradient(circle, rgba(255,255,255,.95), rgba(255,79,179,.35), transparent 68%);
+      opacity: 0;
+      z-index: 80;
+    }
+
+    .warp {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      opacity: 0;
+      background:
+        linear-gradient(90deg, transparent 0%, rgba(255,255,255,.20) 50%, transparent 100%),
+        repeating-linear-gradient(90deg, transparent 0 42px, rgba(255,255,255,.18) 43px, transparent 46px);
+      transform: scaleX(.2);
+      filter: blur(1px);
+    }
+
+    .warp.play {
+      animation: warpTravel .75s ease forwards;
+    }
+
+    @keyframes warpTravel {
+      0% { opacity: 0; transform: scaleX(.05) scaleY(.7); }
+      35% { opacity: .8; transform: scaleX(1.5) scaleY(1); }
+      100% { opacity: 0; transform: scaleX(2.5) scaleY(1.2); }
+    }
+
+    .shooting-star {
+      position: fixed;
+      width: 150px;
+      height: 2px;
+      background: linear-gradient(90deg, #fff, transparent);
+      border-radius: 999px;
+      z-index: 1;
+      opacity: 0;
+      animation: shooting 6s linear infinite;
+    }
+
+    .shooting-star.s1 { top: 12%; left: 70%; animation-delay: 1s; }
+    .shooting-star.s2 { top: 32%; left: 84%; animation-delay: 4s; }
+    .shooting-star.s3 { top: 58%; left: 76%; animation-delay: 8s; }
+
+    @keyframes shooting {
+      0% { opacity: 0; transform: translate(0, 0) rotate(-28deg); }
+      12% { opacity: .9; }
+      45% { opacity: 0; transform: translate(-950px, 520px) rotate(-28deg); }
+      100% { opacity: 0; }
+    }
+
+    .cinema-flash.play { animation: flashZoom 1.15s ease forwards; }
+
+    @keyframes flashZoom {
+      0% { opacity: 0; transform: scale(.2); }
+      35% { opacity: .95; transform: scale(1); }
+      100% { opacity: 0; transform: scale(2.4); }
+    }
+
+    .screen {
+      position: absolute;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+      z-index: 2;
+    }
+
+    .screen.active { display: flex; }
+
+    .intro { gap: 48px; text-align: left; }
+
+    .prologue {
+      flex-direction: column;
+      text-align: center;
+      background: radial-gradient(circle, rgba(255,79,179,.12), transparent 52%);
+    }
+
+    .prologue h1 {
+      max-width: 980px;
+      font-size: clamp(42px, 7vw, 92px);
+      animation: prologueText 1.4s ease both;
+    }
+
+    .prologue p {
+      margin-top: 22px;
+      max-width: 720px;
+      color: #fff0fa;
+      font-size: clamp(18px, 2.6vw, 28px);
+      line-height: 1.55;
+      animation: prologueText 1.6s ease both;
+    }
+
+    @keyframes prologueText {
+      from { opacity: 0; transform: translateY(24px) scale(.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .intro::before {
+      content: '';
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: white;
+      box-shadow: 0 0 25px white, 0 0 70px var(--pink), 0 0 140px var(--violet);
+      animation: birthStar 3s ease-in-out infinite alternate;
+      left: 50%;
+      top: 50%;
+      z-index: -1;
+    }
+
+    @keyframes birthStar {
+      from { transform: translate(-50%, -50%) scale(.8); opacity: .45; }
+      to { transform: translate(-50%, -50%) scale(9); opacity: .08; }
+    }
+
+    .photo-planet {
+      position: relative;
+      width: min(430px, 78vw);
+      height: min(430px, 78vw);
+      border-radius: 50%;
+      transform-style: preserve-3d;
+      animation: planetSpin 24s linear infinite, planetFloat 5s ease-in-out infinite alternate;
+      box-shadow: 0 0 90px rgba(255,79,179,.45);
+    }
+
+    @keyframes planetSpin { to { transform: rotateY(360deg) rotateX(8deg); } }
+    @keyframes planetFloat { to { transform: translateY(-18px); } }
+
+    .planet-photo {
+      position: absolute;
+      width: 76px;
+      height: 92px;
+      left: 50%;
+      top: 50%;
+      margin-left: -38px;
+      margin-top: -46px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 2px solid rgba(255,255,255,.55);
+      box-shadow: 0 0 22px rgba(255,79,179,.55);
+      background: rgba(255,255,255,.08);
+      backface-visibility: visible;
+    }
+
+    .planet-photo img, .globe-card img, .slide-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .orbit-line {
+      position: absolute;
+      inset: 3%;
+      border: 1px solid rgba(255,182,231,.45);
+      border-radius: 50%;
+      box-shadow: 0 0 25px rgba(255,79,179,.4);
+      transform: rotate(-18deg) scaleX(1.35);
+    }
+
+    .intro-copy { max-width: 650px; z-index: 3; }
+
+    .small-title {
+      display: inline-block;
+      padding: 9px 18px;
+      border: 1px solid rgba(255,255,255,.22);
+      border-radius: 999px;
+      background: var(--glass);
+      color: var(--soft);
+      letter-spacing: .16em;
+      font-size: 12px;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+      backdrop-filter: blur(12px);
+    }
+
+    h1 {
+      font-size: clamp(42px, 7vw, 92px);
+      line-height: .92;
+      letter-spacing: -0.06em;
+      text-shadow: 0 0 42px rgba(255,79,179,.72);
+    }
+
+    .script {
+      display: block;
+      font-family: 'Segoe Script', 'Brush Script MT', cursive;
+      font-size: .58em;
+      letter-spacing: 0;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+
+    .intro-copy p, .slide-text p, .journey p, .letter p, .surprise-card p {
+      margin-top: 18px;
+      color: #fff0fa;
+      font-size: clamp(16px, 2vw, 20px);
+      line-height: 1.65;
+    }
+
+    button {
+      border: 0;
+      border-radius: 999px;
+      padding: 14px 24px;
+      color: white;
+      background: linear-gradient(135deg, #ff4fb3, #8b5cf6);
+      box-shadow: 0 14px 42px rgba(255,79,179,.42);
+      cursor: pointer;
+      font-weight: 900;
+      letter-spacing: .04em;
+      margin-top: 24px;
+      white-space: nowrap;
+      transition: .25s ease;
+    }
+
+    button:hover { transform: translateY(-2px); filter: brightness(1.12); }
+
+    .journey { flex-direction: column; text-align: center; }
+
+    .globe-stage {
+      position: relative;
+      width: min(800px, 92vw);
+      height: min(470px, 55vh);
+      perspective: 1200px;
+      margin-bottom: 26px;
+      animation: cameraDrift 8s ease-in-out infinite alternate;
+    }
+
+    @keyframes cameraDrift {
+      from { transform: scale(.94) translateY(8px); }
+      to { transform: scale(1.08) translateY(-8px); }
+    }
+
+    .constellation {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: .62;
+      filter: drop-shadow(0 0 8px rgba(255,79,179,.7));
+      z-index: 0;
+    }
+
+    .constellation path {
+      stroke: rgba(255,182,231,.72);
+      stroke-width: 1.1;
+      fill: none;
+      stroke-dasharray: 9;
+      animation: dash 7s linear infinite;
+    }
+
+    @keyframes dash { to { stroke-dashoffset: -180; } }
+
+    .globe {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 1px;
+      height: 1px;
+      transform-style: preserve-3d;
+      animation: globeSpin 24s linear infinite, globeZoom 6s ease-in-out infinite alternate;
+      z-index: 2;
+    }
+
+    @keyframes globeSpin { to { transform: rotateY(360deg) rotateX(12deg); } }
+    @keyframes globeZoom { to { scale: 1.08; } }
+
+    .globe-card {
+      position: absolute;
+      width: 78px;
+      height: 96px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,.5);
+      box-shadow: 0 0 22px rgba(255,79,179,.55);
+      background: rgba(255,255,255,.08);
+      animation: depthPulse 5s ease-in-out infinite alternate;
+    }
+
+    @keyframes depthPulse {
+      to { scale: 1.08; filter: brightness(1.14); }
+    }
+
+    .journey h2 {
+      font-size: clamp(34px, 5vw, 68px);
+      text-shadow: 0 0 32px rgba(255,79,179,.65);
+    }
+
+    .journey p { max-width: 760px; margin-inline: auto; }
+
+    .slide {
+      gap: 52px;
+      animation: slideFade .55s ease both;
+      perspective: 1200px;
+    }
+
+    @keyframes slideFade {
+      from { opacity: .15; transform: scale(.985); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .slide-photo {
+      position: relative;
+      width: min(410px, 80vw);
+      height: min(505px, 65vh);
+      border-radius: 34px;
+      overflow: hidden;
+      padding: 8px;
+      background: linear-gradient(145deg, rgba(255,255,255,.45), rgba(255,255,255,.08));
+      box-shadow: 0 30px 100px rgba(0,0,0,.6), 0 0 75px rgba(255,79,179,.75);
+      animation: photoEnter .85s ease both, photoGlow 3s ease-in-out infinite alternate, cameraPhoto 7s ease-in-out infinite alternate;
+      transform-style: preserve-3d;
+    }
+
+    @keyframes cameraPhoto {
+      from { transform: rotateY(-4deg) rotateX(2deg); }
+      to { transform: rotateY(5deg) rotateX(-2deg) translateZ(28px); }
+    }
+
+    .slide-photo::before {
+      content: '';
+      position: absolute;
+      inset: 8px;
+      border-radius: 26px;
+      background: linear-gradient(135deg, rgba(255,79,179,.20), rgba(139,92,246,.18));
+      z-index: 0;
+    }
+
+    .slide-photo img {
+      position: relative;
+      z-index: 1;
+      border-radius: 26px;
+      background: rgba(255,255,255,.08);
+      animation: photoBreath 6s ease-in-out infinite alternate;
+    }
+
+    @keyframes photoBreath {
+      to { transform: scale(1.045); }
+    }
+
+    .slide-photo::after {
+      content: '♡';
+      position: absolute;
+      right: 22px;
+      bottom: 18px;
+      z-index: 2;
+      font-size: 34px;
+      color: var(--soft);
+      text-shadow: 0 0 18px var(--pink);
+    }
+
+    @keyframes photoEnter {
+      from { opacity: 0; transform: translateX(-70px) scale(.82) rotate(-6deg); }
+      to { opacity: 1; transform: translateX(0) scale(1) rotate(0); }
+    }
+
+    @keyframes photoGlow { to { box-shadow: 0 30px 100px rgba(0,0,0,.65), 0 0 105px rgba(255,79,179,1); } }
+
+    .slide-text { max-width: 590px; animation: textEnter .9s ease both; }
+
+    .chapter-label {
+      display: inline-block;
+      margin-bottom: 14px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: rgba(255,79,179,.14);
+      border: 1px solid rgba(255,255,255,.16);
+      color: var(--soft);
+      font-weight: 900;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      font-size: 12px;
+      box-shadow: 0 0 24px rgba(255,79,179,.28);
+    }
+
+    .floating-phrase {
+      position: fixed;
+      left: 50%;
+      top: 14%;
+      transform: translateX(-50%);
+      z-index: 9;
+      max-width: 760px;
+      padding: 14px 22px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.16);
+      backdrop-filter: blur(12px);
+      color: #fff0fa;
+      text-align: center;
+      font-family: 'Segoe Script', 'Brush Script MT', cursive;
+      font-size: clamp(17px, 2.3vw, 28px);
+      opacity: 0;
+      pointer-events: none;
+      text-shadow: 0 0 18px var(--pink);
+    }
+
+    .floating-phrase.show {
+      animation: phraseFloat 3.4s ease forwards;
+    }
+
+    @keyframes phraseFloat {
+      0% { opacity: 0; transform: translate(-50%, 18px) scale(.96); }
+      18% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+      82% { opacity: 1; transform: translate(-50%, -8px) scale(1.02); }
+      100% { opacity: 0; transform: translate(-50%, -28px) scale(1.04); }
+    }
+
+    @keyframes textEnter {
+      from { opacity: 0; transform: translateX(60px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    .slide-text h2 {
+      font-size: clamp(30px, 4vw, 58px);
+      line-height: 1.05;
+      color: #fff;
+      text-shadow: 0 0 32px rgba(255,79,179,.7);
+    }
+
+    .progress {
+      position: fixed;
+      left: 50%;
+      bottom: 28px;
+      transform: translateX(-50%);
+      display: none;
+      gap: 8px;
+      z-index: 10;
+      max-width: 60vw;
+      overflow: hidden;
+    }
+
+    .progress.show { display: flex; }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.42);
+      flex: 0 0 auto;
+    }
+
+    .dot.active { width: 24px; background: var(--pink); box-shadow: 0 0 16px var(--pink); }
+
+    .nav, .top-actions {
+      position: fixed;
+      display: none;
+      gap: 10px;
+      z-index: 11;
+    }
+
+    .nav { right: 18px; bottom: 18px; }
+    .top-actions { right: 18px; top: 18px; z-index: 12; }
+
+    body.movie-mode .nav,
+    body.movie-mode .hint,
+    body.movie-mode .progress,
+    body.movie-mode .story-timeline {
+      display: none !important;
+    }
+
+    body.movie-mode .top-actions.show {
+      display: flex !important;
+      opacity: .35;
+    }
+
+    body.movie-mode .top-actions.show:hover {
+      opacity: 1;
+    }
+    .nav.show, .top-actions.show { display: flex; }
+
+    .hint {
+      position: fixed;
+      left: 50%;
+      top: 18px;
+      transform: translateX(-50%);
+      z-index: 12;
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.18);
+      background: var(--glass);
+      backdrop-filter: blur(14px);
+      color: #fff0fa;
+      font-size: 13px;
+      letter-spacing: .04em;
+      display: none;
+      text-align: center;
+    }
+
+    .hint.show { display: block; }
+
+    .story-timeline {
+      position: fixed;
+      left: 50%;
+      bottom: 72px;
+      transform: translateX(-50%);
+      z-index: 10;
+      display: none;
+      gap: 10px;
+      align-items: center;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.07);
+      border: 1px solid rgba(255,255,255,.14);
+      backdrop-filter: blur(14px);
+      color: rgba(255,255,255,.62);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .03em;
+    }
+
+    .story-timeline.show { display: flex; }
+
+    .story-timeline span {
+      white-space: nowrap;
+      transition: .3s ease;
+    }
+
+    .story-timeline span.active {
+      color: #fff;
+      text-shadow: 0 0 18px var(--pink);
+    }
+
+    .story-timeline i {
+      width: 24px;
+      height: 1px;
+      background: rgba(255,255,255,.28);
+      display: block;
+    }
+
+    .final, .surprise { text-align: center; }
+
+    .letter, .surprise-card {
+      width: min(880px, 94vw);
+      max-height: 82vh;
+      overflow: auto;
+      padding: 34px;
+      border-radius: 34px;
+      background: linear-gradient(145deg, rgba(255,255,255,.18), rgba(255,255,255,.08));
+      border: 1px solid rgba(255,255,255,.22);
+      box-shadow: 0 30px 110px rgba(0,0,0,.6), 0 0 65px rgba(255,79,179,.45);
+      backdrop-filter: blur(18px);
+    }
+
+    .letter h2, .surprise-card h2 {
+      font-size: clamp(34px, 5vw, 70px);
+      text-shadow: 0 0 35px rgba(255,79,179,.7);
+    }
+
+    .signature {
+      margin-top: 18px;
+      font-family: 'Segoe Script', 'Brush Script MT', cursive;
+      font-size: clamp(24px, 4vw, 42px);
+      color: var(--soft);
+      text-shadow: 0 0 24px var(--pink);
+    }
+
+    #typedLetter::after {
+      content: '|';
+      color: var(--soft);
+      animation: blink .8s step-end infinite;
+    }
+
+    @keyframes blink { 50% { opacity: 0; } }
+
+    .surprise-card {
+      animation: surpriseIn 1s ease both;
+    }
+
+    .surprise-card .infinity {
+      margin-top: 16px;
+      font-size: clamp(54px, 9vw, 110px);
+      color: var(--pink);
+      text-shadow: 0 0 36px var(--pink);
+    }
+
+    .last-quote {
+      flex-direction: column;
+      text-align: center;
+      background: radial-gradient(circle, rgba(255,79,179,.16), transparent 45%);
+    }
+
+    .last-quote h2 {
+      font-size: clamp(40px, 7vw, 90px);
+      line-height: 1.04;
+      text-shadow: 0 0 42px rgba(255,79,179,.82);
+      max-width: 980px;
+    }
+
+    .last-quote p {
+      margin-top: 22px;
+      color: #fff0fa;
+      font-size: clamp(18px, 2.5vw, 28px);
+      font-family: 'Segoe Script', 'Brush Script MT', cursive;
+    }
+
+    @keyframes surpriseIn {
+      from { opacity: 0; transform: scale(.86) translateY(24px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .music {
+      position: fixed;
+      top: 18px;
+      left: 18px;
+      z-index: 15;
+      display: none;
+    }
+
+    .music.show { display: block; }
+    audio { width: 240px; }
+
+    .heart {
+      position: fixed;
+      bottom: -30px;
+      font-size: 22px;
+      z-index: 1;
+      animation: rise 7s linear forwards;
+      pointer-events: none;
+    }
+
+    @keyframes rise { to { transform: translateY(-110vh) scale(1.5); opacity: 0; } }
+
+    @media (max-width: 900px) {
+      .intro, .slide { flex-direction: column; text-align: center; gap: 24px; }
+      .photo-planet { width: 290px; height: 290px; }
+      .planet-photo { width: 54px; height: 66px; margin-left: -27px; margin-top: -33px; }
+      .slide-photo { height: 44vh; }
+      .screen { padding: 18px; }
+      .nav { right: 10px; bottom: 10px; }
+      .top-actions { right: 10px; top: 10px; }
+      .hint { display: none !important; }
+      .progress { max-width: 76vw; bottom: 18px; }
+      .nav button, .top-actions button { padding: 11px 14px; font-size: 12px; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="stars"></div>
+  <div class="aurora"></div>
+  <div class="warp" id="warp"></div>
+  <span class="shooting-star s1"></span>
+  <span class="shooting-star s2"></span>
+  <span class="shooting-star s3"></span>
+  <div class="cinema-flash" id="cinemaFlash"></div>
+
+
+  <div class="loader cinematic-bars" id="loader" aria-label="Introducción cinematográfica">
+    <canvas id="universeCanvas" aria-hidden="true"></canvas>
+    <div class="cosmic-nebula" aria-hidden="true"></div>
+
+    <div class="cosmic-stage" id="cosmicStage" aria-hidden="true">
+      <div class="heart-emblem">
+        <svg viewBox="0 0 260 230" role="img" aria-label="Corazón de luz">
+          <defs>
+            <linearGradient id="heartGradient" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#ffffff"/>
+              <stop offset="30%" stop-color="#ff58c5"/>
+              <stop offset="68%" stop-color="#b56cff"/>
+              <stop offset="100%" stop-color="#52d9ff"/>
+            </linearGradient>
+          </defs>
+          <path d="M130 207 C112 188 36 137 25 79 C17 37 45 15 78 17 C103 19 120 35 130 54 C140 35 157 19 182 17 C215 15 243 37 235 79 C224 137 148 188 130 207 Z"/>
+        </svg>
+        <span class="heart-spark"></span>
+      </div>
+
+      <div class="orbit-plane" id="orbitPlane">
+        <span class="orbit-guide g1"></span>
+        <span class="orbit-guide g2"></span>
+        <span class="orbit-guide g3"></span>
+        <div class="memory-orbit" id="memoryOrbit"></div>
+      </div>
+
+      <div class="portal-shell">
+        <span class="portal-ring r1"></span>
+        <span class="portal-ring r2"></span>
+        <span class="portal-ring r3"></span>
+        <span class="portal-core"></span>
+      </div>
+
+      <div class="universe-title">
+        <small>Cuatro años · Una historia</small>
+        <strong>Nuestro universo</strong>
+      </div>
+    </div>
+
+    <div class="cinematic-copy">
+      <div class="cinematic-start" id="cinematicStart">
+        <span class="cinematic-kicker">Una triste historia de amor</span>
+        <h2>Entre millones de estrellas <em>siempre nos vamos a encontrar</em></h2>
+        <p>Te extraño, cuando quieras volver, aquí estaré así me dejes esperando toda la vida</p>
+        <button id="cinematicStartButton" onclick="entrarUniverso()">Entrar a nuestro universo ✨</button>
+      </div>
+
+      <div class="cinematic-scene" data-scene="0">
+        <span class="scene-number">Prólogo · 01</span>
+        <h3>Entre millones de estrellas...</h3>
+        <p>dos caminos comenzaron a acercarse.</p>
+      </div>
+
+      <div class="cinematic-scene" data-scene="1">
+        <span class="scene-number">Prólogo · 02</span>
+        <h3>Algo empezó a brillar<br><strong>solo para nosotros.</strong></h3>
+      </div>
+
+      <div class="cinematic-scene" data-scene="2">
+        <span class="scene-number">Prólogo · 03</span>
+        <h3>Compartimos buenos momentos<br>y aunque todo se dañó.</h3>
+      </div>
+
+      <div class="cinematic-scene" data-scene="3">
+        <span class="scene-number">Prólogo · 04</span>
+        <h3>Siempre vas a estar<br><strong>dentro de mi corazón.</strong></h3>
+        <p>Aquí estarán los recuerdos de nuestro amor (Ojalá hayan más)</p>
+      </div>
+    </div>
+
+    <button class="cinema-skip" id="cinemaSkip" onclick="finishCinematicIntro(true)">Omitir introducción ›</button>
+  </div>
+
+
+  <audio id="bgMusic" src="musica.mp3" loop></audio>
+  <div class="music" id="musicBox"><audio src="musica.mp3" controls loop></audio></div>
+
+  <section class="screen prologue" id="prologueScreen">
+    <h1>Hace unos meses...<br>dos caminos se separaron.</h1>
+    <p>Ahora sí: recorramos juntos el pequeño universo que construimos durante estos hermosos días.</p>
+    <button onclick="goIntro()">Descubrir nuestros recuerdos ✨</button>
+  </section>
+
+  <section class="screen intro" id="introScreen">
+    <div class="photo-planet" id="introPlanet"><div class="orbit-line"></div></div>
+    <div class="intro-copy">
+      <span class="small-title">Nuestro universo</span>
+      <h1><span class="script">Feliz</span>Cumpleaños</h1>
+      <p>Un viaje por nuestros recuerdos, por todo lo que vivimos, superamos y elegimos construir juntos.</p>
+      <button onclick="startExperience()">Comenzar nuestro viaje ♡</button>
+    </div>
+  </section>
+
+  <section class="screen journey" id="journeyScreen">
+    <div class="globe-stage">
+      <svg class="constellation" viewBox="0 0 800 470" preserveAspectRatio="none">
+        <path d="M70,250 C180,80 300,420 430,210 S620,120 740,260" />
+        <path d="M120,110 C250,210 340,130 470,270 S640,360 710,160" />
+      </svg>
+      <div class="globe" id="globe"></div>
+    </div>
+    <h2>Nuestro mundo de recuerdos</h2>
+    <p>Cada foto es una parte de nuestra historia. Mira cómo se forma nuestro universo; luego recorreremos cada recuerdo.</p>
+  </section>
+
+  <section class="screen slide" id="slideScreen">
+    <div class="slide-photo"><img id="currentPhoto" src="" alt="Recuerdo" /></div>
+    <div class="slide-text">
+      <div class="chapter-label" id="chapterLabel">Capítulo 1 · Cuando nos conocimos</div>
+      <span class="small-title" id="counter">Recuerdo 1 de 26</span>
+      <h2 id="photoTitle">Así empezó todo</h2>
+      <p id="photoMessage">Mensaje del recuerdo.</p>
+    </div>
+  </section>
+
+  <section class="screen final" id="finalScreen">
+    <div class="letter">
+      <h2>Para ti, mi amor ♡</h2>
+      <p id="typedLetter"></p>
+      <div class="signature">Con amor, Danini 🩵🪐</div>
+      <button onclick="showSurprise()">Una última cosa...</button>
+    </div>
+  </section>
+
+  <section class="screen surprise" id="surpriseScreen">
+    <div class="surprise-card">
+      <h2>Gracias por ser parte de mi universo 💗</h2>
+      <p>Te amo. Gracias por todo, por quedarte, por luchar conmigo y por hacer de mi vida un lugar más bonito.</p>
+      <div class="infinity">∞</div>
+      <button onclick="showLastQuote()">Cerrar con una promesa</button>
+    </div>
+  </section>
+
+  <section class="screen last-quote" id="lastQuoteScreen">
+    <h2>Y en todos mis universos...<br>siempre te volvería a elegir.</h2>
+    <p>Feliz cumpleaños, mi motorcito ♡</p>
+    <button onclick="restart()">Volver a empezar</button>
+  </section>
+
+  <div class="floating-phrase" id="floatingPhrase"></div>
+
+  <div class="progress" id="progress"></div>
+
+  <div class="story-timeline" id="storyTimeline">
+    <span>Inicio</span><i></i>
+    <span>Noviazgo</span><i></i>
+    <span>Universidad</span><i></i>
+    <span>Hogar</span><i></i>
+    <span>Error</span><i></i>
+    <span>Cumpleaños</span>
+  </div>
+  <div class="hint" id="hint">Modo historia: automático activado, también puedes avanzar manualmente</div>
+
+  <div class="top-actions" id="topActions">
+    <button onclick="toggleMovieMode()" id="movieBtn">Modo película 🎬</button>
+    <button onclick="toggleAuto()" id="autoBtn">Pausar ⏸</button>
+  </div>
+
+  <div class="nav" id="nav">
+    <button onclick="prevPhoto()">‹ Anterior</button>
+    <button onclick="nextPhoto()">Siguiente ›</button>
+  </div>
+
+  <script>
+    const totalFotos = 26;
+    const extensiones = ['jpg', 'jpeg', 'png', 'webp'];
+
+    const capitulos = [
+      { desde: 0, titulo: 'Capítulo 1 · Cuando nos conocimos' },
+      { desde: 3, titulo: 'Capítulo 2 · Cuando el destino nos volvió a juntar' },
+      { desde: 7, titulo: 'Capítulo 3 · Cuando empezamos a elegirnos' },
+      { desde: 12, titulo: 'Capítulo 4 · Cuando luchamos por estar juntos' },
+      { desde: 18, titulo: 'Capítulo 5 · Cuando construimos nuestro hogar' },
+      { desde: 23, titulo: 'Capítulo 6 · Hoy, despues de mi error' }
+    ];
+
+    const recuerdos = [
+      ['Así empezó todo', 'Nos conocimos cuando tenías 14 años, sin imaginar todo lo que la vida iba a escribir para nosotros.'],
+      ['Dos mundos distintos', 'Tú con tu forma extrovertida y luminosa; yo más loco, pero poco a poco empezamos a encontrarnos.'],
+      ['El destino nos volvió a juntar', 'Aunque dejamos de hablarnos, la vida nos volvió a cruzar en el momento indicado.'],
+      ['Primeros momentos', 'Sin darnos cuenta, cada conversación y cada mirada empezaron a tener un significado especial.'],
+      ['Nos fuimos enamorando', 'No coincidíamos en todo, pero cada diferencia nos enseñó a descubrirnos mejor.'],
+      ['Tu mirada', 'Hay recuerdos que no necesitan explicación, porque una mirada basta para volver a sentirlo todo.'],
+      ['Tu sonrisa', 'Tu sonrisa se volvió una de mis formas favoritas de encontrar calma.'],
+      ['Mi persona favorita', 'Entre tantas personas, tú te convertiste en mi lugar seguro.'],
+      ['Cuidándonos', 'Amar también fue aprender a cuidarnos, a estar presentes y a no soltarnos.'],
+      ['Nuestros paseos', 'Cada salida, cada camino y cada momento juntos hicieron crecer nuestra historia.'],
+      ['Días felices', 'Los días simples contigo se convirtieron en recuerdos enormes.'],
+      ['Manos unidas', 'Estar contigo me enseñó que juntos podemos sostenernos incluso en los días difíciles.'],
+      ['Los detalles', 'A veces el amor vive en los detalles pequeños, en esos gestos que nadie más ve.'],
+      ['Risas que guardo', 'Gracias por hacer más ligeros mis días y por regalarme momentos que siempre voy a recordar.'],
+      ['Juntos contra todo', 'Aunque no siempre fue fácil, luchamos por estar cerca y por defender lo nuestro.'],
+      ['Mi calma', 'En medio de tantas cosas, muchas veces tú fuiste la calma que necesitaba.'],
+      ['Cómplices', 'Tuvimos momentos escondidos, visitas, escapadas y recuerdos que solo nosotros entendemos.'],
+      ['Nuestro camino', 'Paso a paso fuimos construyendo algo real, algo que nos pertenece.'],
+      ['Noches contigo', 'Comidas, películas y conversaciones hicieron que cada día contigo se sintiera especial.'],
+      ['Tu apoyo', 'Me viste en mis altas y bajas, y aun así te quedaste a mi lado.'],
+      ['Promesas silenciosas', 'No siempre hicieron falta palabras; muchas veces bastó estar ahí.'],
+      ['Amor real', 'Lo nuestro no fue perfecto, pero sí era real, fuerte y lleno de ganas de seguir.'],
+      ['Recuerdos mágicos', 'Hay momentos que parecen pequeños, pero con el tiempo se vuelven tesoros.'],
+      ['Mi elección', 'Si vuelvo a mirar atrás, confirmo que elegirte fue una buena decisión.'],
+      ['Mi alegría', 'Gracias por acompañarme, por motivarme y por haber creido en mí cuando más lo necesitaba.'],
+      ['Feliz cumpleaños', 'Hoy celebro tu cumpleaños, todo lo que vivimos y anhelando que nuestra historia no pare aquí.']
+    ];
+
+    const cartaFinal = `Hoy cumples 17 años, y cuando miro en todo lo que te has convertido, confirmo algo que siempre siento: eres una de las mejores personas que han y van a pasar en mi vida.
+
+Nos conocimos cuando tenías 14 años. En ese tiempo empezamos a conocernos, luego la vida nos separó, pero por cosas del destino volvimos a encontrarnos. Tú eras extrovertida, llena de luz, y yo era más loco. Al inicio no coincidíamos en muchas cosas, pero poco a poco nos fuimos encontrando en algo más grande: en el cariño, en la confianza y en las ganas de estar juntos.
+
+No fue fácil. Hubo momentos en los que parecía que todo estaba en contra, pero aun así luchamos por estar juntos. Compartimos comidas, películas, paseos, visitas, momentos simples y momentos difíciles que nos hicieron más fuertes.
+
+Gracias por estar conmigo en mis altas y bajas, por apoyarme cuando más lo necesitaba, por acompañarme en mis sueños y por ser mi lugar seguro. Si pudiera volver al inicio, volvería y haría las cosas bien. Siempre contigo.`;
+
+    const screens = {
+      prologue: document.getElementById('prologueScreen'),
+      intro: document.getElementById('introScreen'),
+      journey: document.getElementById('journeyScreen'),
+      slide: document.getElementById('slideScreen'),
+      final: document.getElementById('finalScreen'),
+      surprise: document.getElementById('surpriseScreen'),
+      lastQuote: document.getElementById('lastQuoteScreen')
+    };
+
+    let current = 0;
+    let autoMode = true;
+    let autoTimer = null;
+    let typingTimer = null;
+    let movieMode = false;
+    let audioContext = null;
+
+    const frasesFlotantes = [
+      'Y sin darnos cuenta, empezamos a ser hogar.',
+      'Algunas historias no se planean, simplemente se sienten.',
+      'Contigo supe que era amar.',
+      'Cada recuerdo contigo tiene su propia luz.',
+      'Lo difícil también nos enseñó a elegirnos.',
+      'A pesar de que somos exs, siempre voy a querer amor, pasion, cariño y atención de tu parte :/.'
+    ];
+
+    function getPhotoPath(index, ext = 'jpg') { return `FOTOS/foto${index}.${ext}`; }
+
+    function setImageWithFallback(img, index) {
+      let intento = 0;
+      img.alt = `Recuerdo ${index}`;
+      img.onerror = function () {
+        intento++;
+        if (intento < extensiones.length) this.src = getPhotoPath(index, extensiones[intento]);
+        else {
+          this.onerror = null;
+          this.alt = `No se encontró FOTOS/foto${index}`;
+        }
+      };
+      img.src = getPhotoPath(index, extensiones[0]);
+    }
+
+    function makeImg(index, alt) {
+      const img = document.createElement('img');
+      setImageWithFallback(img, index);
+      img.alt = alt;
+      return img;
+    }
+
+    function buildIntroPlanet() {
+      const planet = document.getElementById('introPlanet');
+      for (let i = 1; i <= totalFotos; i++) {
+        const card = document.createElement('div');
+        card.className = 'planet-photo';
+        const angle = (360 / totalFotos) * (i - 1);
+        const y = -36 + ((i - 1) % 7) * 12;
+        card.style.transform = `rotateY(${angle}deg) translateZ(210px) translateY(${y}px)`;
+        card.appendChild(makeImg(i, `foto ${i}`));
+        planet.appendChild(card);
+      }
+    }
+
+    function buildGlobe() {
+      const globe = document.getElementById('globe');
+      for (let i = 1; i <= totalFotos; i++) {
+        const card = document.createElement('div');
+        card.className = 'globe-card';
+        const phi = Math.acos(-1 + (2 * (i - 1)) / totalFotos);
+        const theta = Math.sqrt(totalFotos * Math.PI) * phi;
+        const r = 300;
+        const x = r * Math.cos(theta) * Math.sin(phi);
+        const y = r * Math.sin(theta) * Math.sin(phi);
+        const z = r * Math.cos(phi);
+        card.style.transform = `translate3d(${x}px, ${y}px, ${z}px) rotateY(${theta}rad)`;
+        card.appendChild(makeImg(i, `foto ${i}`));
+        globe.appendChild(card);
+      }
+    }
+
+    function goIntro() {
+      playFlash();
+      setTimeout(() => show('intro'), 650);
+    }
+
+
+
+    // =========================================================
+    // MOTOR CINEMATOGRÁFICO 2.0
+    // Galaxia multicolor + corazón de partículas + órbita de fotos
+    // =========================================================
+    let universeAnimationId = null;
+    let universeStartedAt = 0;
+    let cinematicStarted = false;
+    let cinematicFinished = false;
+    let cinematicTimers = [];
+    let universeState = 'idle';
+
+    let universeCanvas = null;
+    let universeCtx = null;
+    let universeDpr = 1;
+    let universeWidth = 0;
+    let universeHeight = 0;
+    let universePointerX = 0;
+    let universePointerY = 0;
+
+    let universeStars = [];
+    let galaxyDust = [];
+    let heartParticles = [];
+    let incomingParticles = [];
+
+    const cinematicDuration = 16800;
+    const orbitPhotoIndexes = [1, 4, 7, 10, 13, 16, 20, 23, 26];
+    const orbitLabels = [
+      'Así empezó todo',
+      'Primeros momentos',
+      'Tu sonrisa',
+      'Nuestros paseos',
+      'Los detalles',
+      'Mi calma',
+      'Tu apoyo',
+      'Recuerdos mágicos',
+      'Feliz cumpleaños'
+    ];
+
+    function randomRange(min, max) {
+      return min + Math.random() * (max - min);
+    }
+
+    function easeOutCubic(value) {
+      return 1 - Math.pow(1 - Math.max(0, Math.min(1, value)), 3);
+    }
+
+    function easeInOutCubic(value) {
+      const t = Math.max(0, Math.min(1, value));
+      return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    }
+
+    function phaseProgress(elapsed, start, end) {
+      return Math.max(0, Math.min(1, (elapsed - start) / Math.max(1, end - start)));
+    }
+
+    function resizeUniverseCanvas() {
+      if (!universeCanvas || !universeCtx) return;
+
+      universeDpr = Math.min(window.devicePixelRatio || 1, 2);
+      universeWidth = window.innerWidth;
+      universeHeight = window.innerHeight;
+
+      universeCanvas.width = Math.floor(universeWidth * universeDpr);
+      universeCanvas.height = Math.floor(universeHeight * universeDpr);
+      universeCanvas.style.width = `${universeWidth}px`;
+      universeCanvas.style.height = `${universeHeight}px`;
+      universeCtx.setTransform(universeDpr, 0, 0, universeDpr, 0, 0);
+
+      createUniverseParticles();
+      positionMemoryNodes();
+    }
+
+    function createUniverseParticles() {
+      const area = universeWidth * universeHeight;
+      const depth = Math.max(universeWidth, universeHeight) * 1.45;
+      const starCount = Math.min(1000, Math.max(380, Math.floor(area / 1550)));
+      const dustCount = Math.min(1250, Math.max(520, Math.floor(area / 1150)));
+      const heartCount = Math.min(540, Math.max(260, Math.floor(area / 3300)));
+      const incomingCount = Math.min(440, Math.max(180, Math.floor(area / 4200)));
+
+      universeStars = Array.from({ length: starCount }, () => ({
+        x: randomRange(-universeWidth, universeWidth),
+        y: randomRange(-universeHeight, universeHeight),
+        z: randomRange(1, depth),
+        pz: depth,
+        size: randomRange(.35, 1.9),
+        alpha: randomRange(.3, 1),
+        tint: Math.random()
+      }));
+
+      galaxyDust = Array.from({ length: dustCount }, (_, index) => {
+        const arm = index % 5;
+        const radius = Math.pow(Math.random(), .58) * Math.min(universeWidth, universeHeight) * .43 + 8;
+        const angle = randomRange(0, Math.PI * 2) + arm * (Math.PI * 2 / 5);
+        return {
+          radius,
+          angle,
+          arm,
+          speed: randomRange(.00011, .00043) * (Math.random() > .18 ? 1 : -1),
+          depth: randomRange(.64, 1.34),
+          size: randomRange(.45, 2.35),
+          alpha: randomRange(.23, .95),
+          hue: Math.random(),
+          shimmer: randomRange(0, Math.PI * 2)
+        };
+      });
+
+      heartParticles = Array.from({ length: heartCount }, (_, index) => {
+        const t = (index / heartCount) * Math.PI * 2;
+        const jitter = randomRange(-.045, .045);
+        const tt = t + jitter;
+        const x = 16 * Math.pow(Math.sin(tt), 3);
+        const y = 13 * Math.cos(tt) - 5 * Math.cos(2 * tt) - 2 * Math.cos(3 * tt) - Math.cos(4 * tt);
+
+        return {
+          x,
+          y: -y,
+          seed: Math.random(),
+          size: randomRange(.6, 2.4),
+          alpha: randomRange(.32, .95),
+          phase: randomRange(0, Math.PI * 2)
+        };
+      });
+
+      incomingParticles = Array.from({ length: incomingCount }, () => ({
+        angle: randomRange(0, Math.PI * 2),
+        distance: randomRange(.55, 1.35),
+        speed: randomRange(.65, 1.45),
+        size: randomRange(.7, 2.8),
+        alpha: randomRange(.32, 1),
+        hue: Math.random(),
+        curve: randomRange(-1.4, 1.4)
+      }));
+    }
+
+    function resetUniverseStar(star, depth) {
+      star.x = randomRange(-universeWidth, universeWidth);
+      star.y = randomRange(-universeHeight, universeHeight);
+      star.z = depth;
+      star.pz = depth;
+    }
+
+    function getCinematicCenter() {
+      return {
+        x: universeWidth / 2 + universePointerX * 15,
+        y: universeHeight * (window.innerWidth < 760 ? .62 : .59) + universePointerY * 10
+      };
+    }
+
+    function drawUniverseBackground(ctx, time, elapsed) {
+      const center = getCinematicCenter();
+      const reveal = phaseProgress(elapsed, 0, 6500);
+      const push = phaseProgress(elapsed, 13200, 16800);
+
+      const deep = ctx.createRadialGradient(
+        center.x,
+        center.y - universeHeight * .09,
+        0,
+        center.x,
+        center.y,
+        Math.max(universeWidth, universeHeight) * (.72 - push * .12)
+      );
+      deep.addColorStop(0, `rgba(43, 7, 76, ${.47 + reveal * .12})`);
+      deep.addColorStop(.28, 'rgba(17, 3, 45, .76)');
+      deep.addColorStop(.7, 'rgba(3, 1, 15, .97)');
+      deep.addColorStop(1, 'rgba(0,0,5,1)');
+      ctx.fillStyle = deep;
+      ctx.fillRect(0, 0, universeWidth, universeHeight);
+
+      const driftX = Math.sin(time * .00015) * universeWidth * .08;
+      const driftY = Math.cos(time * .00012) * universeHeight * .055;
+      const nebula = ctx.createRadialGradient(
+        center.x + driftX,
+        center.y - universeHeight * .14 + driftY,
+        0,
+        center.x + driftX,
+        center.y - universeHeight * .14 + driftY,
+        Math.min(universeWidth, universeHeight) * .55
+      );
+      nebula.addColorStop(0, `rgba(255,48,183,${.10 + reveal * .08})`);
+      nebula.addColorStop(.32, 'rgba(121,65,255,.115)');
+      nebula.addColorStop(.68, 'rgba(0,169,255,.036)');
+      nebula.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = nebula;
+      ctx.fillRect(0, 0, universeWidth, universeHeight);
+    }
+
+    function drawUniverseStars(ctx, elapsed) {
+      const center = getCinematicCenter();
+      const depth = Math.max(universeWidth, universeHeight) * 1.45;
+      const focal = Math.min(universeWidth, universeHeight) * .82;
+      const assemble = phaseProgress(elapsed, 0, 5200);
+      const push = phaseProgress(elapsed, 13200, 16800);
+
+      let speed = cinematicStarted ? 2.1 + assemble * 4.6 : .58;
+      if (push > 0) speed = 7 + push * 36;
+      if (universeState === 'ending') speed = 50;
+
+      ctx.save();
+      ctx.globalCompositeOperation = 'screen';
+
+      for (const star of universeStars) {
+        star.pz = star.z;
+        star.z -= speed;
+        if (star.z < 1) resetUniverseStar(star, depth);
+
+        const sx = center.x + (star.x / star.z) * focal;
+        const sy = center.y + (star.y / star.z) * focal;
+        const px = center.x + (star.x / star.pz) * focal;
+        const py = center.y + (star.y / star.pz) * focal;
+
+        if (sx < -100 || sx > universeWidth + 100 || sy < -100 || sy > universeHeight + 100) {
+          resetUniverseStar(star, depth);
+          continue;
+        }
+
+        const proximity = 1 - star.z / depth;
+        const radius = Math.max(.35, star.size * (.35 + proximity * 2.9));
+        let color = '255,255,255';
+
+        if (star.tint < .16) color = '255,167,225';
+        else if (star.tint < .31) color = '183,173,255';
+        else if (star.tint < .43) color = '117,219,255';
+        else if (star.tint < .51) color = '255,218,119';
+
+        ctx.strokeStyle = `rgba(${color},${star.alpha * (.28 + proximity * .78)})`;
+        ctx.fillStyle = `rgba(${color},${star.alpha})`;
+        ctx.lineWidth = Math.max(.5, radius * .52);
+
+        if (push > .03 || universeState === 'ending') {
+          ctx.beginPath();
+          ctx.moveTo(px, py);
+          ctx.lineTo(sx, sy);
+          ctx.stroke();
+        }
+
+        ctx.beginPath();
+        ctx.arc(sx, sy, radius, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      ctx.restore();
+    }
+
+    function galaxyColor(hue, alpha) {
+      if (hue < .18) return `rgba(255,236,176,${alpha})`;
+      if (hue < .39) return `rgba(255,78,190,${alpha})`;
+      if (hue < .59) return `rgba(187,102,255,${alpha})`;
+      if (hue < .78) return `rgba(67,207,255,${alpha})`;
+      return `rgba(255,255,255,${alpha})`;
+    }
+
+    function drawIncomingParticles(ctx, time, elapsed) {
+      const intro = phaseProgress(elapsed, 150, 3200);
+      const fade = 1 - phaseProgress(elapsed, 2900, 5200);
+      if (intro <= 0 || fade <= 0) return;
+
+      const center = getCinematicCenter();
+      const maxDistance = Math.hypot(universeWidth, universeHeight) * .62;
+
+      ctx.save();
+      ctx.globalCompositeOperation = 'lighter';
+
+      for (const particle of incomingParticles) {
+        const p = easeOutCubic(Math.min(1, intro * particle.speed));
+        const distance = maxDistance * particle.distance * Math.pow(1 - p, 1.85);
+        const spiral = particle.angle + p * (5.2 + particle.curve);
+        const x = center.x + Math.cos(spiral) * distance;
+        const y = center.y + Math.sin(spiral) * distance * .52;
+        const trailDistance = Math.max(4, distance * .045);
+        const px = center.x + Math.cos(spiral - .025) * (distance + trailDistance);
+        const py = center.y + Math.sin(spiral - .025) * (distance + trailDistance) * .52;
+        const alpha = particle.alpha * fade * (.35 + p * .65);
+
+        ctx.strokeStyle = galaxyColor(particle.hue, alpha * .45);
+        ctx.fillStyle = galaxyColor(particle.hue, alpha);
+        ctx.lineWidth = Math.max(.5, particle.size * .52);
+        ctx.beginPath();
+        ctx.moveTo(px, py);
+        ctx.lineTo(x, y);
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(x, y, particle.size * (.7 + p * .65), 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      ctx.restore();
+    }
+
+    function drawGalaxyDust(ctx, time, elapsed) {
+      const center = getCinematicCenter();
+      const assemble = easeOutCubic(phaseProgress(elapsed, 700, 4700));
+      const orbit = phaseProgress(elapsed, 4800, 10800);
+      const push = phaseProgress(elapsed, 13200, 16800);
+      const tilt = window.innerWidth < 760 ? .34 : .38;
+      const baseScale = .25 + assemble * .78 + push * .42;
+      const rotationBoost = .5 + assemble * 1.4 + push * 4.5;
+
+      ctx.save();
+      ctx.globalCompositeOperation = 'lighter';
+
+      for (const dust of galaxyDust) {
+        const spiral = dust.angle + time * dust.speed * rotationBoost + dust.radius * .0123;
+        const wave = Math.sin(spiral * 3 + time * .0007 + dust.shimmer) * 9;
+        const radius = (dust.radius + wave) * dust.depth * baseScale;
+        const x = center.x + Math.cos(spiral) * radius;
+        const y = center.y + Math.sin(spiral) * radius * tilt;
+        const shimmer = .7 + Math.sin(time * .0017 + dust.shimmer) * .24;
+        const fade = .25 + assemble * .75;
+        const alpha = dust.alpha * shimmer * fade;
+
+        ctx.fillStyle = galaxyColor(dust.hue, alpha);
+        ctx.beginPath();
+        ctx.arc(x, y, dust.size * (.55 + assemble * .75 + orbit * .1), 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      const radius = Math.min(universeWidth, universeHeight) * (.028 + assemble * .018 + push * .015);
+      const glow = ctx.createRadialGradient(center.x, center.y, 0, center.x, center.y, radius * 7.2);
+      glow.addColorStop(0, 'rgba(0,0,0,1)');
+      glow.addColorStop(.08, 'rgba(0,0,0,.98)');
+      glow.addColorStop(.13, 'rgba(255,255,255,.96)');
+      glow.addColorStop(.2, 'rgba(255,106,206,.72)');
+      glow.addColorStop(.42, 'rgba(117,77,255,.23)');
+      glow.addColorStop(1, 'rgba(0,0,0,0)');
+
+      ctx.fillStyle = glow;
+      ctx.beginPath();
+      ctx.ellipse(center.x, center.y, radius * 7.2, radius * 2.7, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.restore();
+    }
+
+    function drawHeartParticles(ctx, time, elapsed) {
+      const reveal = easeInOutCubic(phaseProgress(elapsed, 4200, 7600));
+      const settle = phaseProgress(elapsed, 7600, 12000);
+      const fade = 1 - phaseProgress(elapsed, 13800, 16500);
+      if (reveal <= 0 || fade <= 0) return;
+
+      const center = getCinematicCenter();
+      const scale = Math.min(universeWidth, universeHeight) * (window.innerWidth < 760 ? .0092 : .0082);
+      const heartX = center.x;
+      const heartY = center.y - Math.min(universeWidth, universeHeight) * (window.innerWidth < 760 ? .29 : .32);
+
+      ctx.save();
+      ctx.globalCompositeOperation = 'lighter';
+
+      for (const particle of heartParticles) {
+        const localReveal = Math.max(0, Math.min(1, reveal * 1.35 - particle.seed * .35));
+        if (localReveal <= 0) continue;
+
+        const wander = (1 - localReveal) * (70 + particle.seed * 85);
+        const pulse = 1 + Math.sin(time * .0021 + particle.phase) * (.025 + settle * .035);
+        const x = heartX + particle.x * scale * pulse + Math.cos(particle.phase + time * .0013) * wander;
+        const y = heartY + particle.y * scale * pulse + Math.sin(particle.phase + time * .0011) * wander;
+        const alpha = particle.alpha * localReveal * fade;
+
+        const hue = (particle.seed + time * .00002) % 1;
+        ctx.fillStyle = galaxyColor(hue, alpha);
+        ctx.beginPath();
+        ctx.arc(x, y, particle.size * (.65 + localReveal * .65), 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      ctx.restore();
+    }
+
+    function animateUniverse(time) {
+      if (!universeCtx || cinematicFinished) return;
+
+      const elapsed = cinematicStarted ? time - universeStartedAt : 0;
+
+      universeCtx.clearRect(0, 0, universeWidth, universeHeight);
+      drawUniverseBackground(universeCtx, time, elapsed);
+      drawUniverseStars(universeCtx, elapsed);
+      drawIncomingParticles(universeCtx, time, elapsed);
+      drawGalaxyDust(universeCtx, time, elapsed);
+      drawHeartParticles(universeCtx, time, elapsed);
+
+      universeAnimationId = requestAnimationFrame(animateUniverse);
+    }
+
+    function buildMemoryOrbit() {
+      const orbit = document.getElementById('memoryOrbit');
+      if (!orbit || orbit.children.length) return;
+
+      orbitPhotoIndexes.forEach((photoIndex, index) => {
+        const node = document.createElement('div');
+        node.className = 'memory-node';
+        node.style.setProperty('--node-delay', `${index * .12}s`);
+        node.dataset.orbitIndex = String(index);
+
+        const bubble = document.createElement('div');
+        bubble.className = 'bubble';
+        bubble.appendChild(makeImg(photoIndex, orbitLabels[index]));
+
+        const label = document.createElement('span');
+        label.className = 'node-label';
+        label.textContent = orbitLabels[index];
+
+        node.appendChild(bubble);
+        node.appendChild(label);
+        orbit.appendChild(node);
+      });
+
+      positionMemoryNodes();
+    }
+
+    function positionMemoryNodes() {
+      const nodes = document.querySelectorAll('#memoryOrbit .memory-node');
+      if (!nodes.length) return;
+
+      const mobile = window.innerWidth < 760;
+      const ringPattern = mobile
+        ? [
+            [50, 2], [18, 19], [81, 19], [7, 52], [93, 52],
+            [18, 84], [82, 84], [50, 101], [50, 55]
+          ]
+        : [
+            [50, 0], [22, 14], [78, 14], [5, 48], [95, 48],
+            [17, 82], [83, 82], [50, 101], [50, 54]
+          ];
+
+      nodes.forEach((node, index) => {
+        const point = ringPattern[index % ringPattern.length];
+        node.style.setProperty('--x', `${point[0]}%`);
+        node.style.setProperty('--y', `${point[1]}%`);
+      });
+    }
+
+    function initCinematicUniverse() {
+      universeCanvas = document.getElementById('universeCanvas');
+      if (!universeCanvas) return;
+
+      universeCtx = universeCanvas.getContext('2d', { alpha: false });
+      if (!universeCtx) return;
+
+      buildMemoryOrbit();
+      resizeUniverseCanvas();
+
+      window.addEventListener('resize', resizeUniverseCanvas, { passive: true });
+      window.addEventListener('pointermove', event => {
+        universePointerX = (event.clientX / Math.max(1, window.innerWidth) - .5) * 2;
+        universePointerY = (event.clientY / Math.max(1, window.innerHeight) - .5) * 2;
+      }, { passive: true });
+
+      universeAnimationId = requestAnimationFrame(animateUniverse);
+    }
+
+    function clearCinematicTimers() {
+      cinematicTimers.forEach(timer => clearTimeout(timer));
+      cinematicTimers = [];
+    }
+
+    function showCinematicScene(index) {
+      document.querySelectorAll('.cinematic-scene').forEach(scene => {
+        const sceneIndex = Number(scene.dataset.scene);
+        scene.classList.toggle('active', sceneIndex === index);
+        scene.classList.toggle('exit', sceneIndex < index);
+      });
+    }
+
+    function scheduleCinematicScene(index, delay) {
+      cinematicTimers.push(setTimeout(() => showCinematicScene(index), delay));
+    }
+
+    function scheduleLoaderClass(className, delay) {
+      cinematicTimers.push(setTimeout(() => {
+        document.getElementById('loader')?.classList.add(className);
+      }, delay));
+    }
+
+    function entrarUniverso() {
+      if (cinematicStarted || cinematicFinished) return;
+
+      cinematicStarted = true;
+      universeState = 'playing';
+      universeStartedAt = performance.now();
+
+      const loader = document.getElementById('loader');
+      const button = document.getElementById('cinematicStartButton');
+
+      loader?.classList.add('playing');
+      if (button) button.disabled = true;
+
+      const audio = document.getElementById('bgMusic');
+      if (audio) {
+        audio.volume = 0;
+        audio.play()
+          .then(() => fadeMusicIn(audio, .56, 3200))
+          .catch(() => document.getElementById('musicBox')?.classList.add('show'));
+      }
+
+      scheduleCinematicScene(0, 650);
+      scheduleCinematicScene(1, 3550);
+      scheduleLoaderClass('heart-reveal', 4300);
+      scheduleCinematicScene(2, 7100);
+      scheduleLoaderClass('orbit-reveal', 7350);
+      scheduleLoaderClass('title-reveal', 9600);
+      scheduleCinematicScene(3, 10500);
+      scheduleLoaderClass('camera-push', 13200);
+
+      cinematicTimers.push(setTimeout(() => finishCinematicIntro(false), cinematicDuration));
+    }
+
+    function fadeMusicIn(audio, targetVolume, duration) {
+      const started = performance.now();
+
+      function step(now) {
+        const progress = Math.min(1, (now - started) / duration);
+        audio.volume = targetVolume * (1 - Math.pow(1 - progress, 3));
+        if (progress < 1) requestAnimationFrame(step);
+      }
+
+      requestAnimationFrame(step);
+    }
+
+    function hideLoader() {
+      const loader = document.getElementById('loader');
+      if (!loader) return;
+
+      loader.classList.add('ending');
+
+      cinematicTimers.push(setTimeout(() => {
+        loader.style.display = 'none';
+        cinematicFinished = true;
+        universeState = 'finished';
+
+        if (universeAnimationId) {
+          cancelAnimationFrame(universeAnimationId);
+          universeAnimationId = null;
+        }
+      }, 1450));
+    }
+
+    function finishCinematicIntro(skipped = false) {
+      if (cinematicFinished) return;
+
+      clearCinematicTimers();
+      universeState = 'ending';
+
+      const loader = document.getElementById('loader');
+      loader?.classList.add('camera-push');
+
+      if (!skipped) playFlash();
+
+      cinematicTimers.push(setTimeout(() => {
+        loader?.classList.add('ending');
+      }, skipped ? 0 : 180));
+
+      cinematicTimers.push(setTimeout(() => {
+        hideLoader();
+        show('prologue');
+      }, skipped ? 190 : 820));
+    }
+
+
+    function show(name) {
+      Object.values(screens).forEach(screen => screen.classList.remove('active'));
+      screens[name].classList.add('active');
+      const isSlide = name === 'slide';
+      document.getElementById('nav').classList.toggle('show', isSlide);
+      document.getElementById('topActions').classList.toggle('show', isSlide);
+      document.getElementById('hint').classList.toggle('show', isSlide);
+      document.getElementById('progress').classList.toggle('show', isSlide);
+      document.getElementById('storyTimeline').classList.toggle('show', isSlide);
+      if (!isSlide) stopAuto(false);
+    }
+
+    function playFlash() {
+      const flash = document.getElementById('cinemaFlash');
+      flash.classList.remove('play');
+      void flash.offsetWidth;
+      flash.classList.add('play');
+    }
+
+    function playWarp() {
+      const warp = document.getElementById('warp');
+      warp.classList.remove('play');
+      void warp.offsetWidth;
+      warp.classList.add('play');
+    }
+
+    function startExperience() {
+      const audio = document.getElementById('bgMusic');
+      if (audio && audio.paused) {
+        audio.volume = .56;
+        audio.play().catch(() => document.getElementById('musicBox').classList.add('show'));
+      }
+      playFlash();
+      setTimeout(() => show('journey'), 850);
+      setTimeout(() => {
+        current = 0;
+        showPhoto();
+        show('slide');
+        startAuto();
+      }, 7600);
+    }
+
+    function showPhoto() {
+      playWarp();
+      playTransitionSound();
+      const img = document.getElementById('currentPhoto');
+      setImageWithFallback(img, current + 1);
+      document.getElementById('counter').textContent = `Recuerdo ${current + 1} de ${totalFotos}`;
+      document.getElementById('photoTitle').textContent = recuerdos[current][0];
+      document.getElementById('photoMessage').textContent = recuerdos[current][1];
+      document.getElementById('chapterLabel').textContent = getChapterTitle(current);
+      updateProgress();
+      updateStoryTimeline();
+      showFloatingPhrase();
+
+      const slide = screens.slide;
+      slide.style.animation = 'none';
+      void slide.offsetWidth;
+      slide.style.animation = 'slideFade .55s ease both';
+    }
+
+    function nextPhoto() {
+      if (current < totalFotos - 1) {
+        current++;
+        showPhoto();
+      } else {
+        stopAuto(false);
+        show('final');
+        typeLetter();
+      }
+    }
+
+    function prevPhoto() {
+      if (current > 0) {
+        current--;
+        showPhoto();
+      }
+    }
+
+    function updateProgress() {
+      const progress = document.getElementById('progress');
+      progress.innerHTML = '';
+      for (let i = 0; i < totalFotos; i++) {
+        const dot = document.createElement('span');
+        dot.className = 'dot' + (i === current ? ' active' : '');
+        progress.appendChild(dot);
+      }
+    }
+
+    function updateStoryTimeline() {
+      const steps = document.querySelectorAll('#storyTimeline span');
+      const stage = Math.min(5, Math.floor(current / 5));
+      steps.forEach((step, index) => step.classList.toggle('active', index <= stage));
+    }
+
+    function getChapterTitle(index) {
+      let actual = capitulos[0].titulo;
+      for (const capitulo of capitulos) {
+        if (index >= capitulo.desde) actual = capitulo.titulo;
+      }
+      return actual;
+    }
+
+    function playTransitionSound() {
+      try {
+        audioContext = audioContext || new (window.AudioContext || window.webkitAudioContext)();
+        const oscillator = audioContext.createOscillator();
+        const gain = audioContext.createGain();
+        oscillator.type = 'sine';
+        oscillator.frequency.setValueAtTime(520, audioContext.currentTime);
+        oscillator.frequency.exponentialRampToValueAtTime(880, audioContext.currentTime + 0.18);
+        gain.gain.setValueAtTime(0.0001, audioContext.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.035, audioContext.currentTime + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.0001, audioContext.currentTime + 0.22);
+        oscillator.connect(gain);
+        gain.connect(audioContext.destination);
+        oscillator.start();
+        oscillator.stop(audioContext.currentTime + 0.24);
+      } catch (error) {}
+    }
+
+    function toggleMovieMode() {
+      movieMode = !movieMode;
+      document.body.classList.toggle('movie-mode', movieMode);
+      document.getElementById('movieBtn').textContent = movieMode ? 'Ver controles 🎬' : 'Modo película 🎬';
+      if (movieMode && !autoMode) startAuto();
+    }
+
+    function startAuto() {
+      autoMode = true;
+      document.getElementById('autoBtn').textContent = 'Pausar ⏸';
+      clearInterval(autoTimer);
+      autoTimer = setInterval(nextPhoto, 6500);
+    }
+
+    function stopAuto(updateButton = true) {
+      autoMode = false;
+      if (updateButton) {
+        const btn = document.getElementById('autoBtn');
+        if (btn) btn.textContent = 'Auto ▶';
+      }
+      clearInterval(autoTimer);
+    }
+
+    function toggleAuto() { autoMode ? stopAuto() : startAuto(); }
+
+    function typeLetter() {
+      clearInterval(typingTimer);
+
+      const target = document.getElementById('typedLetter');
+      target.innerHTML = '';
+
+      let i = 0;
+
+      typingTimer = setInterval(() => {
+        const char = cartaFinal[i] || '';
+
+        if (char.charCodeAt(0) === 10) {
+          target.innerHTML += '<br>';
+        } else {
+          target.innerHTML += char;
+        }
+
+        i++;
+
+        if (i >= cartaFinal.length) {
+          clearInterval(typingTimer);
+        }
+      }, 22);
+    }
+
+    function showFloatingPhrase() {
+      if (current % 4 !== 0) return;
+      const phrase = document.getElementById('floatingPhrase');
+      phrase.textContent = frasesFlotantes[Math.floor(current / 4) % frasesFlotantes.length];
+      phrase.classList.remove('show');
+      void phrase.offsetWidth;
+      phrase.classList.add('show');
+    }
+
+    function showSurprise() {
+      clearInterval(typingTimer);
+      playFlash();
+      setTimeout(() => show('surprise'), 500);
+    }
+
+    function showLastQuote() {
+      playFlash();
+      setTimeout(() => show('lastQuote'), 500);
+    }
+
+    function restart() {
+      stopAuto(false);
+      clearInterval(typingTimer);
+      current = 0;
+      show('intro');
+    }
+
+    function createHeart() {
+      const heart = document.createElement('span');
+      heart.className = 'heart';
+      heart.textContent = Math.random() > .5 ? '♡' : '💗';
+      heart.style.left = `${Math.random() * 100}%`;
+      heart.style.color = Math.random() > .5 ? '#ff4fb3' : '#ffd6ef';
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 7200);
+    }
+
+    function inicializar() {
+      try {
+        initCinematicUniverse();
+        buildIntroPlanet();
+        buildGlobe();
+        updateProgress();
+        setInterval(createHeart, 700);
+      } catch (error) {
+        console.error('Error al inicializar:', error);
+      } finally {
+        
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', inicializar);
+    } else {
+      inicializar();
+    }
+
+    
+  </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
